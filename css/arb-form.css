@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Arbitration form — BEM
+   ========================================================================== */
+
+.arb-form {
+  --color-accent: #ff6224;
+  --color-text: #333;
+  --color-text-muted: #666;
+  --color-border: #ccc;
+  --color-bg: #ebebeb;
+  --color-input-bg: #fff;
+  --color-link: #666;
+  --radius: 0;
+  --shadow: none;
+  --input-height: 48px;
+  --font-size: 1rem;
+  --gap-section: 28px;
+  --gap-field: 20px;
+  --padding: 32px 28px 36px;
+
+  width: 100%;
+  font-size: var(--font-size);
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Variant 1 — screenshot style
+   -------------------------------------------------------------------------- */
+
+.arb-form--v1 {
+  background-color: var(--color-bg);
+  padding: var(--padding);
+}
+
+.arb-form--v1 .arb-form__intro {
+  margin: 0 0 var(--gap-section);
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.arb-form--v1 .arb-form__legend {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 var(--gap-field);
+  padding: 0;
+}
+
+.arb-form--v1 .arb-form__input,
+.arb-form--v1 .custom-select__trigger {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-input-bg);
+}
+
+.arb-form--v1 .arb-form__input::placeholder {
+  color: #888;
+}
+
+.arb-form--v1 .arb-form__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.arb-form--v1 .arb-form__file-btn,
+.arb-form--v1 .arb-form__submit {
+  border: 2px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+  border-radius: var(--radius);
+  font-weight: 400;
+}
+
+.arb-form--v1 .arb-form__file-btn:hover,
+.arb-form--v1 .arb-form__submit:hover {
+  background-color: rgba(255, 98, 36, 0.06);
+}
+
+.arb-form--v1 .arb-form__link {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.arb-form--v1 .arb-form__checkbox-text {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.arb-form--v1 .arb-form__checkbox-box {
+  border: 1px solid var(--color-border);
+  background: var(--color-input-bg);
+}
+
+.arb-form--v1 .arb-form__checkbox-input:checked + .arb-form__checkbox-label .arb-form__checkbox-box {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Variant 2 — accent design
+   -------------------------------------------------------------------------- */
+
+.arb-form--v2 {
+  --color-bg: #fff;
+  --color-border: #d8dce8;
+  --color-text-muted: #5a6278;
+  --color-link: #2b3888;
+  --radius: 8px;
+  --shadow: 0 8px 32px rgba(43, 56, 136, 0.12);
+  --padding: 0;
+  --gap-section: 0;
+  --gap-field: 24px;
+
+  background: var(--color-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.arb-form--v2 .arb-form__intro {
+  margin: 0;
+  padding: 28px 36px 24px;
+  background: linear-gradient(135deg, #2b3888 0%, #3d4fa0 100%);
+  color: #fff;
+  line-height: 1.6;
+  font-size: 0.9375rem;
+  border-radius: 12px 12px 0 0;
+}
+
+.arb-form--v2 .arb-form__section {
+  padding: 0 36px;
+  padding-top: 36px;
+}
+
+.arb-form--v2 .arb-form__legend {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2b3888;
+  margin: 0 0 var(--gap-field);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arb-form--v2 .arb-form__legend::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 24px;
+  background: #ff6224;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.arb-form--v2 .arb-form__input,
+.arb-form--v2 .custom-select__trigger {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #f8f9fc;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.arb-form--v2 .arb-form__input:hover,
+.arb-form--v2 .custom-select__trigger:hover {
+  border-color: #aeb6d0;
+}
+
+.arb-form--v2 .arb-form__input:focus,
+.arb-form--v2 .custom-select--open .custom-select__trigger,
+.arb-form--v2 .custom-select__trigger:focus-visible {
+  outline: none;
+  border-color: #2b3888;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(43, 56, 136, 0.12);
+}
+
+.arb-form--v2 .arb-form__input::placeholder {
+  color: #9aa3b8;
+}
+
+.arb-form--v2 .arb-form__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2b3888;
+  line-height: 1.4;
+}
+
+.arb-form--v2 .arb-form__documents {
+  padding: 28px 36px 0;
+  margin-top: 8px;
+  border-top: 1px solid #eef0f6;
+}
+
+.arb-form--v2 .arb-form__documents-text {
+  font-weight: 500;
+  color: #2b3888;
+}
+
+.arb-form--v2 .arb-form__file-btn {
+  border: 2px dashed #ff6224;
+  background: rgba(255, 98, 36, 0.06);
+  color: #ff6224;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.arb-form--v2 .arb-form__file-btn:hover {
+  background: #ff6224;
+  color: #fff;
+}
+
+.arb-form--v2 .arb-form__submit {
+  border: none;
+  background: #ff6224;
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+  min-width: 180px;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.arb-form--v2 .arb-form__submit:hover {
+  background: #e5561a;
+}
+
+.arb-form--v2 .arb-form__submit:active {
+  transform: scale(0.98);
+}
+
+.arb-form--v2 .arb-form__link {
+  color: var(--color-link);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(43, 56, 136, 0.3);
+  transition: border-color 0.2s;
+}
+
+.arb-form--v2 .arb-form__link:hover {
+  border-bottom-color: #2b3888;
+}
+
+.arb-form--v2 .arb-form__consent {
+  padding: 24px 36px 0;
+}
+
+.arb-form--v2 .arb-form__checkbox-text {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.arb-form--v2 .arb-form__checkbox-box {
+  border: 2px solid #d8dce8;
+  background: #f8f9fc;
+  border-radius: 4px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.arb-form--v2 .arb-form__checkbox-input:checked + .arb-form__checkbox-label .arb-form__checkbox-box {
+  background-color: #2b3888;
+  border-color: #2b3888;
+}
+
+.arb-form--v2 .arb-form__actions {
+  padding: 28px 36px 36px;
+}
+
+/* --------------------------------------------------------------------------
+   Shared form elements
+   -------------------------------------------------------------------------- */
+
+.arb-form__section {
+  margin-bottom: var(--gap-section);
+}
+
+.arb-form__legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.arb-form__row {
+  display: grid;
+  gap: 16px;
+  margin-bottom: var(--gap-field);
+}
+
+.arb-form__row--triple {
+  grid-template-columns: 1fr;
+}
+
+.arb-form__field {
+  margin-bottom: var(--gap-field);
+}
+
+.arb-form__field:last-child {
+  margin-bottom: 0;
+}
+
+.arb-form__row .arb-form__field {
+  margin-bottom: 0;
+}
+
+.arb-form__input {
+  display: block;
+  width: 100%;
+  height: var(--input-height);
+  padding: 0 14px;
+  line-height: var(--input-height);
+}
+
+.arb-form__input--short {
+  max-width: 280px;
+}
+
+.arb-form__input:focus {
+  outline: none;
+  border-color: #999;
+}
+
+.arb-form--v1 .arb-form__input:focus {
+  border-color: #888;
+}
+
+.arb-form__documents {
+  margin-bottom: 24px;
+}
+
+.arb-form__documents-text {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.arb-form__file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.arb-form__file-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.arb-form__file-name {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  word-break: break-all;
+}
+
+.arb-form__consent {
+  margin-bottom: 28px;
+}
+
+.arb-form__checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.arb-form__checkbox-box {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  position: relative;
+}
+
+.arb-form__checkbox-input:checked + .arb-form__checkbox-label .arb-form__checkbox-box::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.arb-form__checkbox-text a {
+  text-decoration: inherit;
+}
+
+.arb-form__actions {
+  display: flex;
+}
+
+.arb-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 32px;
+  font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Custom select — BEM
+   ========================================================================== */
+
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--input-height);
+  padding: 0 14px;
+  text-align: left;
+  background: var(--color-input-bg, #fff);
+  cursor: pointer;
+}
+
+.custom-select__trigger:focus-visible {
+  outline: 2px solid #2b3888;
+  outline-offset: 2px;
+}
+
+.arb-form--v1 .custom-select__trigger:focus-visible {
+  outline-color: #888;
+}
+
+.custom-select__value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select__value--placeholder {
+  color: #888;
+}
+
+.arb-form--v2 .custom-select__value--placeholder {
+  color: #9aa3b8;
+}
+
+.custom-select__arrow {
+  flex-shrink: 0;
+  width: 0;
+  height: 0;
+  margin-left: 12px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #888;
+  transition: transform 0.2s;
+}
+
+.arb-form--v2 .custom-select__arrow {
+  border-top-color: #2b3888;
+}
+
+.custom-select--open .custom-select__arrow {
+  transform: rotate(180deg);
+}
+
+.custom-select__dropdown {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--color-border, #ccc);
+  border-radius: var(--radius, 0);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.arb-form--v2 .custom-select__dropdown {
+  border-color: #d8dce8;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(43, 56, 136, 0.15);
+}
+
+.custom-select__search-wrap {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.arb-form--v2 .custom-select__search-wrap {
+  border-bottom-color: #eef0f6;
+  background: #f8f9fc;
+}
+
+.custom-select__search {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border, #ccc);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.arb-form--v2 .custom-select__search {
+  border-color: #d8dce8;
+}
+
+.custom-select__search:focus {
+  outline: none;
+  border-color: #2b3888;
+  box-shadow: 0 0 0 2px rgba(43, 56, 136, 0.12);
+}
+
+.custom-select__list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.custom-select__option {
+  padding: 10px 14px;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: background-color 0.15s;
+}
+
+.custom-select__option:hover,
+.custom-select__option--active {
+  background-color: #f0f0f0;
+}
+
+.arb-form--v2 .custom-select__option:hover,
+.arb-form--v2 .custom-select__option--active {
+  background-color: rgba(43, 56, 136, 0.08);
+}
+
+.custom-select__option--selected {
+  font-weight: 600;
+}
+
+.arb-form--v2 .custom-select__option--selected {
+  color: #2b3888;
+  background-color: rgba(43, 56, 136, 0.06);
+}
+
+.custom-select__empty {
+  margin: 0;
+  padding: 16px 14px;
+  text-align: center;
+  color: #888;
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (min-width: 600px) {
+  .arb-form {
+    --font-size: 1rem;
+    --input-height: 50px;
+  }
+
+  .arb-form__row--triple {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .arb-form--v1 {
+    --padding: 36px 40px 40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .arb-form {
+    --input-height: 52px;
+  }
+
+  .arb-form--v1 {
+    --padding: 40px 48px 44px;
+  }
+
+  .arb-form--v2 .arb-form__intro {
+    padding: 32px 48px 28px;
+    font-size: 1rem;
+  }
+
+  .arb-form--v2 .arb-form__section,
+  .arb-form--v2 .arb-form__documents,
+  .arb-form--v2 .arb-form__consent {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .arb-form--v2 .arb-form__actions {
+    padding: 28px 48px 40px;
+  }
+}
+
+@media (max-width: 599px) {
+  .arb-form--v1 {
+    --padding: 24px 20px 28px;
+  }
+
+  .arb-form--v2 .arb-form__intro {
+    padding: 20px 20px 18px;
+    font-size: 0.875rem;
+  }
+
+  .arb-form--v2 .arb-form__section,
+  .arb-form--v2 .arb-form__documents,
+  .arb-form--v2 .arb-form__consent,
+  .arb-form--v2 .arb-form__actions {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .arb-form__input--short {
+    max-width: 100%;
+  }
+
+  .arb-form__file {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .arb-form__submit {
+    width: 100%;
+  }
+}

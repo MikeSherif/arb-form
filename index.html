@@ -1,32 +1,140 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html class="no-js" lang="ru">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+  <title>Заявление арбитражного управляющего</title>
   <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="">
-
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
+  <link rel="stylesheet" href="css/arb-form.css">
+  <meta name="description" content="Форма подачи заявления арбитражного управляющего">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.png">
-
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#2b3888">
 </head>
 
-<body>
+<body class="page page--v1">
 
-  <!-- Add your site or application content here -->
-  <p>Hello world! This is HTML5 Boilerplate.</p>
-  <script src="js/app.js"></script>
+  <div class="page__container">
+
+    <nav class="theme-switcher" aria-label="Выбор варианта оформления">
+      <button type="button" class="theme-switcher__btn theme-switcher__btn--active" data-theme="v1">
+        Вариант 1
+      </button>
+      <button type="button" class="theme-switcher__btn" data-theme="v2">
+        Вариант 2
+      </button>
+    </nav>
+
+    <main class="page__main">
+      <form class="arb-form arb-form--v1" id="arb-form" action="#" method="post" enctype="multipart/form-data" novalidate>
+
+        <p class="arb-form__intro">
+          В данном разделе вы можете направить обращение в Фонд по вопросам аккредитации, продления аккредитации,
+          изменения сведений об аккредитованном арбитражном управляющем, включенных в сводный государственный
+          реестр арбитражных управляющих, прекращения аккредитации, а также по иным вопросам, связанным
+          с аккредитацией арбитражных управляющих.
+        </p>
+
+        <fieldset class="arb-form__section" aria-labelledby="manager-info-heading">
+          <h2 class="arb-form__legend" id="manager-info-heading">Сведения об арбитражном управляющем</h2>
+
+          <div class="arb-form__row arb-form__row--triple">
+            <div class="arb-form__field">
+              <label class="visually-hidden" for="last-name">Фамилия</label>
+              <input class="arb-form__input" type="text" id="last-name" name="lastName"
+                placeholder="Фамилия*" autocomplete="family-name" required>
+            </div>
+            <div class="arb-form__field">
+              <label class="visually-hidden" for="first-name">Имя</label>
+              <input class="arb-form__input" type="text" id="first-name" name="firstName"
+                placeholder="Имя*" autocomplete="given-name" required>
+            </div>
+            <div class="arb-form__field">
+              <label class="visually-hidden" for="middle-name">Отчество</label>
+              <input class="arb-form__input" type="text" id="middle-name" name="middleName"
+                placeholder="Отчество" autocomplete="additional-name">
+            </div>
+          </div>
+
+          <div class="arb-form__field">
+            <label class="arb-form__label" for="reg-number">
+              № Управляющего в сводном государственном реестре арбитражных управляющих*
+            </label>
+            <input class="arb-form__input arb-form__input--short" type="text" id="reg-number" name="regNumber"
+              inputmode="numeric" required>
+          </div>
+
+          <div class="arb-form__field">
+            <label class="arb-form__label" for="sro-name">Наименование СРО*</label>
+            <input class="arb-form__input" type="text" id="sro-name" name="sroName" required>
+          </div>
+
+          <div class="arb-form__field">
+            <label class="arb-form__label" id="application-type-label" for="application-type">
+              Тип заявления*
+            </label>
+            <select class="visually-hidden" id="application-type" name="applicationType" required tabindex="-1"
+              aria-hidden="true">
+              <option value="">Выберите тип заявления</option>
+              <option value="accreditation">Заявление об аккредитации</option>
+              <option value="renewal">Заявление о продлении аккредитации</option>
+              <option value="info-change">Заявление об изменении сведений</option>
+              <option value="termination">Заявление о прекращении аккредитации</option>
+              <option value="reinstatement">Заявление о восстановлении аккредитации</option>
+              <option value="duplicate">Заявление о выдаче дубликата свидетельства</option>
+              <option value="other">Иное обращение по вопросам аккредитации</option>
+            </select>
+            <div class="custom-select" data-select-id="application-type" data-placeholder="Выберите тип заявления">
+            </div>
+          </div>
+        </fieldset>
+
+        <section class="arb-form__documents" aria-labelledby="documents-heading">
+          <h2 class="visually-hidden" id="documents-heading">Документы</h2>
+          <p class="arb-form__documents-text">
+            Для отправки обращения необходимо приложить пакет документов
+          </p>
+
+          <div class="arb-form__file">
+            <input class="arb-form__file-input visually-hidden" type="file" id="documents" name="documents"
+              accept=".pdf,.doc,.docx,.zip,.rar" multiple required>
+            <label class="arb-form__file-btn" for="documents">Выбрать файл*</label>
+            <output class="arb-form__file-name" id="file-name" for="documents"></output>
+          </div>
+
+          <a class="arb-form__link" href="#" target="_blank" rel="noopener noreferrer">
+            Перечень документов
+          </a>
+        </section>
+
+        <div class="arb-form__consent">
+          <input class="arb-form__checkbox-input visually-hidden" type="checkbox" id="consent" name="consent"
+            required>
+          <label class="arb-form__checkbox-label" for="consent">
+            <span class="arb-form__checkbox-box" aria-hidden="true"></span>
+            <span class="arb-form__checkbox-text">
+              Нажимая кнопку «Отправить», я соглашаюсь с
+              <a class="arb-form__link" href="#" target="_blank" rel="noopener noreferrer">
+                условиями обработки персональных данных
+              </a>
+            </span>
+          </label>
+        </div>
+
+        <div class="arb-form__actions">
+          <button class="arb-form__submit" type="submit">Отправить</button>
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
 
 </body>
 
